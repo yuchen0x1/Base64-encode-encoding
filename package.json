@@ -86,6 +86,6 @@
     "crypto-js": "^4.2.0",
     "diff": "^9.0.0",
     "qrcode": "^1.5.4",
-    "zxing-wasm": "3.1.7"
+    "zxing-wasm": "3.1.8"
   }
 }
