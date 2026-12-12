@@ -4,13 +4,20 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 4
+    open-pull-requests-limit: 3
     groups:
       lint-and-test:
         patterns: ["eslint*", "@eslint/*", "vitest", "globals"]
         update-types: [minor, patch]
+      all-npm:
+        patterns:
+          - "*"
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    groups:
+      all-github-actions:
+        patterns:
+          - "*"
