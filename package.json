@@ -74,7 +74,7 @@
     "@vitejs/plugin-vue": "^6.1.1",
     "electron": "45.6.0",
     "electron-builder": "^26.18.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
     "lucide-vue-next": "^0.577.0",
