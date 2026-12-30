@@ -38,7 +38,6 @@ npm run release -- --skip-build --installer "release/GeekToolbox-Setup-0.0.6.exe
 本地脚本不会上传 GitHub。GitHub Actions 配置为：
 
 - `quality.yml`：Windows 上执行 `npm ci`、测试、lint 和渲染界面构建。
-- `build-all.yml`：仅构建和保存 Windows NSIS 安装包。
 - `release.yml`：校验标签和版本、构建、测试三系统 CLI、验证独立助手与 NSIS 生命周期、发布安装包、桌面清单、CLI 和 SHA-256 校验文件。
 
 发布工作流检查标签与 `package.json` 版本完全一致；普通 push / PR 不会创建 Release。已发布历史版本的网页资产不由本次代码清理远程删除。

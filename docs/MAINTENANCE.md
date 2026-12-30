@@ -4,10 +4,10 @@
 |---|---|---|
 | Windows x64 桌面 | `electron/`、`src/`、`package:win` | 21 个工具、工作区与独立 NSIS 助手。安装与应用内更新分别验收 |
 | Node.js 22+ CLI | `cli/`、`shared/`、`src/utils/batchProcessing.js` | Windows、Ubuntu、macOS 各运行单文件测试，发行一个通用文件 |
-| 质量与打包 | `quality.yml`、`build-all.yml` | 以 [Actions](https://github.com/yuchen0x1/Base64-encode-encoding/actions) 记录为准 |
+| 质量与打包 | `quality.yml` | 以 [Actions](https://github.com/yuchen0x1/Base64-encode-encoding/actions) 记录为准 |
 | 稳定发布 | `release.yml` | 标签和版本/历史一致，Windows 与 CLI 全通过后创建草稿，上传、查摘要，再正式发布 |
-| 依赖和安全 | Dependabot、私密漏洞报告、Dependency review、CodeQL、`maintenance.yml` | 常规门禁审核运行依赖，定时任务审计完整依赖树；CodeQL 默认设置使用扩展规则与本地/远程威胁模型 |
-| 发布健康 | `maintenance.yml` | 定期下载最新资产，核对 README、SHA-256、清单和 CLI 版本，输出上游变更摘要 |
+| 依赖和安全 | Dependabot、私密漏洞报告、Dependency review、CodeQL | 常规门禁审核运行依赖；CodeQL 默认设置使用扩展规则与本地/远程威胁模型 |
+| 发布健康 | `release.yml` | 每次发布下载并校验公开资产、清单、CLI 版本与更新提示 |
 
 ## 发布与故障
 

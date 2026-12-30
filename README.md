@@ -4,7 +4,7 @@
   <img src="public/icon-512.png" width="132" alt="极客工具箱应用图标" />
 </p>
 
-[![Windows 构建](https://github.com/yuchen0x1/Base64-encode-encoding/actions/workflows/build-all.yml/badge.svg)](https://github.com/yuchen0x1/Base64-encode-encoding/actions/workflows/build-all.yml) ![版本](https://img.shields.io/github/v/release/yuchen0x1/Base64-encode-encoding?display_name=tag&sort=date) ![平台](https://img.shields.io/badge/platform-Windows-0078d4) ![许可证](https://img.shields.io/badge/license-MIT-22c55e)
+[![质量门禁](https://github.com/yuchen0x1/Base64-encode-encoding/actions/workflows/quality.yml/badge.svg)](https://github.com/yuchen0x1/Base64-encode-encoding/actions/workflows/quality.yml) ![版本](https://img.shields.io/github/v/release/yuchen0x1/Base64-encode-encoding?display_name=tag&sort=date) ![平台](https://img.shields.io/badge/platform-Windows-0078d4) ![许可证](https://img.shields.io/badge/license-MIT-22c55e)
 
 极客工具箱是离线开发者工具集。Windows x64 桌面版使用 Electron、Vue 3 和 Vite，内置 21 款工具。命令行版可在 Windows、Linux 和 macOS 的 Node.js 22+ 环境中复用桌面配方。工具输入在本机处理。
 
@@ -140,7 +140,6 @@ npm run release -- --skip-build --installer "release/GeekToolbox-Setup-0.0.7.exe
 云同步目录可能干扰大文件写入；可使用 `--out` 将构建输出放到本地磁盘。不要跳过安装包完整性校验。
 
 - `.github/workflows/quality.yml`：在 Windows 上运行测试、lint 和界面构建。
-- `.github/workflows/build-all.yml`：仅构建并保存 Windows 安装包。
 - `.github/workflows/release.yml`：验证主线版本标签，构建 Windows 安装包和命令行版，上传资产至草稿并校验后发布。
 
 Windows 更新以官方 GitHub Releases 为准。可通过 `TOOLBOX_UPDATE_FEED` 或安装目录的 `update-config.json` 配置匹配官方摘要的备用源。开发环境默认读取 `updates/desktop/`。
