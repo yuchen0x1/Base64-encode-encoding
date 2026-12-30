@@ -11,6 +11,7 @@
         <button class="btn btn-primary btn-sm" @click="copySql" :disabled="!input">
           {{ copied ? '已复制 ✔' : '📋 复制 SQL' }}
         </button>
+        <ToolTransferMenu source-tool-id="sql-formatter" :value="input" />
       </div>
     </div>
 
@@ -26,6 +27,7 @@
       </div>
       <textarea
         v-model="input"
+        data-handoff-input
         class="textarea-control code-font main-editor"
         placeholder="在此输入 SQL 查询，例如 SELECT id, name FROM users WHERE active = 1..."
         spellcheck="false"
@@ -44,6 +46,7 @@
 </template>
 
 <script setup>
+import ToolTransferMenu from '../ToolTransferMenu.vue'
 import { copyText } from '../../utils/clipboard.js'
 import { ref, computed } from 'vue'
 import { globalToast } from '../../composables/useToast.js'

@@ -29,6 +29,7 @@
         </div>
         <textarea
           v-model="headerJson"
+          data-handoff-input
           class="textarea-control code-font output-part text-pink"
           spellcheck="false"
         ></textarea>
@@ -44,6 +45,7 @@
         </div>
         <textarea
           v-model="payloadJson"
+          data-handoff-input
           class="textarea-control code-font output-part text-purple"
           spellcheck="false"
         ></textarea>
@@ -54,7 +56,7 @@
     <div class="glass-panel key-config">
       <label class="param-item">
         <span class="param-label">签名密钥 SECRET:</span>
-        <input v-model="secret" type="text" class="input-control code-font" placeholder="输入 HS256 签名密钥..." />
+        <input v-model="secret" type="text" class="input-control code-font" placeholder="输入 HS256 签名密钥（无默认密钥）..." />
       </label>
       <label class="param-item">
         <span class="param-label">有效期 (秒):</span>
@@ -92,7 +94,7 @@ import { signJwtHs256 } from './jwtGeneratorTool.js'
 
 const headerJson = ref(JSON.stringify({ alg: 'HS256', typ: 'JWT' }, null, 2))
 const payloadJson = ref('')
-const secret = ref('my_secure_secret')
+const secret = ref('')
 const expirySeconds = ref(3600)
 const generatedToken = ref('')
 const copied = ref(false)

@@ -49,7 +49,7 @@
     <div class="glass-panel key-config">
       <label class="param-item">
         <span class="param-label">密钥 KEY:</span>
-        <input v-model="secretKey" type="text" class="input-control code-font" placeholder="输入 16/24/32 字节密钥..." />
+        <input v-model="secretKey" type="text" class="input-control code-font" placeholder="输入 16/24/32 字节密钥（无默认密钥）..." />
       </label>
       <label v-if="modeOpt !== 'ECB'" class="param-item">
         <span class="param-label">偏移 IV:</span>
@@ -112,8 +112,8 @@ const mode = ref('encrypt')
 const modeOpt = ref('CBC')
 const padding = ref('Pkcs7')
 const outputEncoding = ref('Base64')
-const secretKey = ref('0123456789abcdef')
-const iv = ref('0123456789abcdef')
+const secretKey = ref('')
+const iv = ref('')
 const input = ref('')
 const copied = ref(false)
 const conversion = computed(() => {

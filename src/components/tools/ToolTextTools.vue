@@ -17,6 +17,7 @@
       </div>
       <div class="actions">
         <button class="btn btn-secondary btn-sm" @click="input = ''">🗑️ 清空</button>
+        <ToolTransferMenu source-tool-id="text-toolbox" :value="output" />
       </div>
     </div>
 
@@ -29,6 +30,7 @@
         </div>
         <textarea
           v-model="input"
+          data-handoff-input
           class="textarea-control code-font"
           placeholder="在此输入需要处理的文本内容..."
           spellcheck="false"
@@ -66,6 +68,7 @@
 </template>
 
 <script setup>
+import ToolTransferMenu from '../ToolTransferMenu.vue'
 import { copyText } from '../../utils/clipboard.js'
 import { ref, computed } from 'vue'
 

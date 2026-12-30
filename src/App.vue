@@ -8,7 +8,7 @@
       </button>
       <div class="mobile-logo">
         <span class="cyber-pulse-dot"></span>
-        <span class="gradient-text">TOOLBOX PRO</span>
+        <span class="gradient-text">{{ t('brand') }}</span>
       </div>
       <div class="mobile-header-right">
         <button class="cyber-icon-btn" :aria-label="t('feedback')" :title="t('feedback')" @click="feedbackOpen = true">
@@ -120,7 +120,7 @@
             <span class="hud-sub">{{ t('noUpload') }}</span>
           </div>
         </div>
-        <button class="btn btn-secondary btn-sm directory-btn" @click="showCatalogModal = true">
+        <button class="btn btn-secondary btn-sm directory-btn" @click="openCatalogModal">
           <Layers :size="14" />
           <span>{{ t('catalog', { count: catalogToolCount }) }}</span>
         </button>
@@ -180,7 +180,7 @@
         <div class="tabs-right-status">
           <span class="sys-chip">
             <span class="pulse-green"></span>
-            OFFLINE READY
+            {{ t('offlineReady') }}
           </span>
         </div>
       </div>
@@ -229,7 +229,7 @@
         </div>
 
         <!-- 嵌入工具组件 -->
-        <div class="tool-component-wrapper">
+        <div ref="toolComponentWrapper" class="tool-component-wrapper">
           <KeepAlive v-if="currentToolComponent" :max="toolsList.length">
             <component :is="currentToolComponent" :key="currentToolId" />
           </KeepAlive>
@@ -320,7 +320,7 @@
 
     <!-- 外部工具目录图谱 -->
     <div v-if="showCatalogModal" class="modal-backdrop" @click="showCatalogModal = false" @keydown.esc="showCatalogModal = false">
-      <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="catalog-modal-title" @click.stop>
+      <div ref="catalogDialog" class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="catalog-modal-title" @click.stop @keydown.tab="trapCatalogFocus">
         <div class="modal-header">
           <div>
             <div class="modal-title-wrap">
@@ -329,7 +329,7 @@
             </div>
             <p class="modal-sub">{{ t('catalogSub', { count: catalogToolCount, tools: toolsList.length }) }}</p>
           </div>
-          <button class="cyber-close-btn" :aria-label="t('closeCatalog')" @click="showCatalogModal = false">
+          <button ref="catalogCloseButton" class="cyber-close-btn" :aria-label="t('closeCatalog')" @click="showCatalogModal = false">
             <X :size="20" />
           </button>
         </div>
@@ -419,7 +419,8 @@ import { buildCommandCatalog, flattenCommandCatalog, matchesToolSearch } from '.
 import { revokeObjectURLAfter } from './utils/objectUrl.js'
 
 // 工具组件注册表：组件与元数据的单一映射，新增工具只需在 registry.js 登记
-import { toolComponents, assertToolRegistry } from './config/registry.js'
+import { toolComponents, toolComponentLoaders, assertToolRegistry } from './config/registry.js'
+import { applyHandoffText } from './utils/toolHandoff.js'
 
 const categoryIconMap = {
   LayoutGrid,
@@ -490,6 +491,9 @@ const commandPaletteOpen = ref(false)
 const shortcutsOpen = ref(false)
 const shortcutsCloseButton = ref(null)
 const workspaceFileInput = ref(null)
+const toolComponentWrapper = ref(null)
+const catalogDialog = ref(null)
+const catalogCloseButton = ref(null)
 const searchQuery = ref('')
 const activeCategory = ref('all')
 const currentToolId = ref(appState.currentToolId)
@@ -758,6 +762,50 @@ function closeShortcuts() {
   shortcutsOpen.value = false
 }
 
+let catalogRestoreFocus = null
+async function openCatalogModal() {
+  catalogRestoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  showCatalogModal.value = true
+  await nextTick()
+  catalogCloseButton.value?.focus()
+}
+
+function trapCatalogFocus(event) {
+  if (event.key !== 'Tab') return
+  const focusable = catalogDialog.value?.querySelectorAll(
+    'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+  )
+  if (!focusable?.length) {
+    event.preventDefault()
+    return
+  }
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  const active = document.activeElement
+  if (event.shiftKey && (active === first || !catalogDialog.value?.contains(active))) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && (active === last || !catalogDialog.value?.contains(active))) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+watch(showCatalogModal, async open => {
+  if (open) {
+    if (!catalogRestoreFocus) catalogRestoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    await nextTick()
+    catalogCloseButton.value?.focus()
+    return
+  }
+  const target = catalogRestoreFocus
+  catalogRestoreFocus = null
+  if (target?.isConnected) {
+    await nextTick()
+    target.focus()
+  }
+})
+
 function trapShortcutsFocus(event) {
   event.preventDefault()
   shortcutsCloseButton.value?.focus()
@@ -818,6 +866,30 @@ async function executeCommand(command) {
   }
 }
 
+async function handleToolHandoff(event) {
+  const { targetToolId, text } = event.detail || {}
+  const target = toolsList.find(tool => tool.id === targetToolId)
+  if (!target || typeof text !== 'string' || !text) return
+
+  try {
+    await toolComponentLoaders[targetToolId]()
+    openTool(target)
+    await nextTick()
+    window.dispatchEvent(new CustomEvent('geek-toolbox:prepare-handoff', {
+      detail: { targetToolId }
+    }))
+    await nextTick()
+    const result = applyHandoffText(toolComponentWrapper.value, text)
+    if (!result.ok) {
+      globalToast(result.reason === 'too-large' ? '内容超过 32 MiB 转交上限' : '目标工具没有可写入的文本输入框', 'error')
+      return
+    }
+    globalToast(`已将结果发送到「${target.name}」`)
+  } catch {
+    globalToast('目标工具加载失败，结果未转交', 'error')
+  }
+}
+
 function isEditableTarget(target) {
   return target instanceof HTMLElement &&
     (target.matches('input, textarea, select') || target.isContentEditable)
@@ -834,6 +906,11 @@ function handleKeydown(e) {
   if (moduleKey && e.shiftKey && !e.altKey && e.key.toLowerCase() === 't') {
     e.preventDefault()
     toggleTheme()
+    return
+  }
+  if (e.key === 'Escape' && showCatalogModal.value) {
+    e.preventDefault()
+    showCatalogModal.value = false
     return
   }
   if (e.key === 'Escape' && shortcutsOpen.value) {
@@ -868,11 +945,13 @@ function handleTabKeydown(event, tabId) {
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('geek-toolbox:handoff', handleToolHandoff)
   // 启动后静默检查更新，发现新版本时自动弹窗（桌面版主进程也会主动推送）
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('geek-toolbox:handoff', handleToolHandoff)
 })
 </script>
 
@@ -888,10 +967,20 @@ onUnmounted(() => {
   color: var(--text-main);
   position: relative;
   z-index: 1;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --radius-control: 0.45rem;
+  --radius-panel: 0.65rem;
 }
 
 /* 渐变流光文字 */
 .gradient-text {
+  color: var(--text-main);
+}
+.dark .gradient-text {
   background: linear-gradient(135deg, var(--primary) 0%, var(--accent-cyan) 50%, var(--accent-purple) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -948,7 +1037,7 @@ onUnmounted(() => {
 
 /* 侧边栏 */
 .sidebar {
-  width: 270px;
+  width: 250px;
   background-color: var(--bg-sidebar);
   backdrop-filter: var(--glass-blur);
   border-right: 1px solid var(--border-color);
@@ -1438,10 +1527,11 @@ onUnmounted(() => {
 .workspace-body {
   flex: 1;
   overflow-y: auto;
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  min-width: 0;
 }
 
 /* 工具顶部信息 */
@@ -1472,6 +1562,7 @@ onUnmounted(() => {
 /* 工具嵌入框 */
 .tool-component-wrapper {
   flex: 1;
+  min-width: 0;
 }
 
 /* 快速切换网格 */

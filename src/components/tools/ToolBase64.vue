@@ -30,6 +30,7 @@
         <button class="btn btn-secondary btn-sm" @click="pasteInput">📋 剪贴板读取</button>
         <button class="btn btn-secondary btn-sm" @click="input = ''">🗑️ 清空</button>
         <button class="btn btn-secondary btn-sm" @click="swapInputOutput">🔄 倒换</button>
+        <ToolTransferMenu source-tool-id="base64" :value="output" />
       </div>
     </div>
 
@@ -48,6 +49,7 @@
         </div>
         <textarea
           v-model="input"
+          data-handoff-input
           class="textarea-control code-font"
           :placeholder="mode === 'encode' ? '输入或粘贴需要进行 Base64 编码的文本...' : '输入或粘贴 Base64 密文字符串...'"
           spellcheck="false"
@@ -92,6 +94,7 @@
 </template>
 
 <script setup>
+import ToolTransferMenu from '../ToolTransferMenu.vue'
 import { copyText } from '../../utils/clipboard.js'
 import { ref, computed } from 'vue'
 import { globalToast } from '../../composables/useToast.js'

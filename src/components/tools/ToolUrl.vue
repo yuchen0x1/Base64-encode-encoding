@@ -29,6 +29,7 @@
       <div class="actions">
         <button class="btn btn-secondary btn-sm" @click="input = ''">🗑️ 清空</button>
         <button class="btn btn-secondary btn-sm" @click="swapInputOutput">🔄 倒换</button>
+        <ToolTransferMenu source-tool-id="url-codec" :value="output" />
       </div>
     </div>
 
@@ -40,6 +41,7 @@
         </div>
         <textarea
           v-model="input"
+          data-handoff-input
           class="textarea-control code-font"
           placeholder="请输入 URL 或带特殊字符的参数内容..."
         ></textarea>
@@ -67,6 +69,7 @@
 </template>
 
 <script setup>
+import ToolTransferMenu from '../ToolTransferMenu.vue'
 import { copyText } from '../../utils/clipboard.js'
 import { ref, computed } from 'vue'
 

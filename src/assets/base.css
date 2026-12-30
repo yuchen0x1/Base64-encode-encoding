@@ -3,38 +3,38 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 浅色模式 - 干净利落的极客实验室风 */
-  --bg-app: #f1f5f9;
-  --bg-subtle: #e2e8f0;
-  --bg-sidebar: rgba(255, 255, 255, 0.85);
-  --bg-card: rgba(255, 255, 255, 0.9);
-  --bg-card-hover: #ffffff;
+  /* 轻量桌面工作台：中性表面、清晰边界、克制蓝色强调 */
+  --bg-app: #f5f7fa;
+  --bg-subtle: #e9eef4;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
   --bg-input: #f8fafc;
-  --border-color: rgba(203, 213, 225, 0.8);
-  --border-focus: #0284c7;
+  --border-color: #dce3eb;
+  --border-focus: #2563eb;
   
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-sub: #94a3b8;
+  --text-main: #17212f;
+  --text-muted: #536274;
+  --text-sub: #758396;
   
-  --primary: #0284c7;
-  --primary-hover: #0369a1;
-  --primary-light: rgba(2, 132, 199, 0.12);
-  --primary-text: #0284c7;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: rgba(37, 99, 235, 0.10);
+  --primary-text: #1d4ed8;
   
-  --accent-cyan: #06b6d4;
-  --accent-green: #10b981;
-  --accent-purple: #8b5cf6;
-  --accent-pink: #ec4899;
-  --accent-red: #f43f5e;
+  --accent-cyan: #2563eb;
+  --accent-green: #138a62;
+  --accent-purple: #7254c9;
+  --accent-pink: #b64d83;
+  --accent-red: #cc4352;
   
-  --glow-primary: 0 0 20px rgba(2, 132, 199, 0.25);
-  --glow-cyan: 0 0 20px rgba(6, 182, 212, 0.25);
+  --glow-primary: 0 2px 8px rgba(37, 99, 235, 0.12);
+  --glow-cyan: 0 2px 8px rgba(37, 99, 235, 0.12);
   
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-  --shadow-lg: 0 12px 24px -4px rgba(0,0,0,0.12);
-  --glass-blur: blur(12px);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 16px 36px -12px rgba(15, 23, 42, 0.22);
+  --glass-blur: blur(6px);
 
   /* 主题感知表面（面板头 / 内嵌代码块 / 数字显示面板） */
   --surface-inset: rgba(15, 23, 42, 0.05);
@@ -58,40 +58,40 @@
 }
 
 .dark {
-  /* 深色模式 - 赛博朋克 / 未来空间站控制台 / 全息霓虹 HUD */
+  /* 深色桌面工作台：低眩光中性色與可辨識的藍色焦點 */
   color-scheme: dark;
-  --bg-app: #030712;
-  --bg-subtle: #0b1329;
-  --bg-sidebar: rgba(11, 19, 43, 0.75);
-  --bg-card: rgba(15, 23, 42, 0.65);
-  --bg-card-hover: rgba(30, 41, 59, 0.75);
-  --bg-input: rgba(3, 7, 18, 0.6);
-  --border-color: rgba(56, 189, 248, 0.16);
-  --border-focus: #38bdf8;
+  --bg-app: #11151b;
+  --bg-subtle: #191f28;
+  --bg-sidebar: #151a21;
+  --bg-card: #1b222c;
+  --bg-card-hover: #232c38;
+  --bg-input: #121820;
+  --border-color: #303a47;
+  --border-focus: #60a5fa;
   
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-sub: #64748b;
+  --text-main: #e7edf5;
+  --text-muted: #a7b2c1;
+  --text-sub: #8793a3;
   
-  --primary: #38bdf8;
-  --primary-hover: #0ea5e9;
-  --primary-light: rgba(56, 189, 248, 0.14);
-  --primary-text: #38bdf8;
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+  --primary-light: rgba(96, 165, 250, 0.14);
+  --primary-text: #93c5fd;
   
-  --accent-cyan: #22d3ee;
-  --accent-green: #34d399;
-  --accent-purple: #c084fc;
-  --accent-pink: #f472b6;
-  --accent-red: #fb7185;
+  --accent-cyan: #7db4f5;
+  --accent-green: #4fc29a;
+  --accent-purple: #b09ae8;
+  --accent-pink: #e08bb4;
+  --accent-red: #f1848e;
   
-  --glow-primary: 0 0 25px rgba(56, 189, 248, 0.35);
-  --glow-cyan: 0 0 30px rgba(34, 211, 238, 0.4);
-  --glow-purple: 0 0 25px rgba(192, 132, 252, 0.35);
+  --glow-primary: 0 2px 10px rgba(96, 165, 250, 0.14);
+  --glow-cyan: 0 2px 10px rgba(96, 165, 250, 0.14);
+  --glow-purple: 0 2px 10px rgba(176, 154, 232, 0.12);
   
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 20px 35px -5px rgba(0, 0, 0, 0.8);
-  --glass-blur: blur(16px);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+  --glass-blur: blur(6px);
 
   /* 主题感知表面（深色值与原硬编码样式保持一致） */
   --surface-inset: rgba(3, 7, 18, 0.4);
@@ -120,6 +120,18 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-app);
@@ -129,18 +141,12 @@ body {
   position: relative;
 }
 
-/* 科技感矩阵点阵与星云流光背景 */
+/* Keep a stable stacking context without decorative HUD overlays. */
 .dark body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: 
-    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(192, 132, 252, 0.07) 0%, transparent 40%),
-    radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.06) 0%, transparent 50%),
-    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  background: transparent;
   pointer-events: none;
   z-index: 0;
 }
@@ -169,12 +175,12 @@ body {
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
+  border-radius: 0.65rem;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .glass-panel:hover {
-  border-color: rgba(var(--rgb-primary), 0.35);
+  border-color: var(--border-color);
 }
 
 /* 科技感按键 Cyber Button */
@@ -195,20 +201,21 @@ body {
   user-select: none;
 }
 .btn-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
+  background: var(--primary);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.3);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
 }
 .dark .btn-primary {
-  color: #030712;
+  background: #3b82f6;
+  color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+  box-shadow: var(--shadow-sm);
 }
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 0 20px rgba(var(--rgb-primary), 0.6);
-  filter: brightness(1.15);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.04);
 }
 .btn-primary:active {
   transform: translateY(0);

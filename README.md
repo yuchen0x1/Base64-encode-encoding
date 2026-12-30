@@ -14,13 +14,13 @@
 
 <!-- github-release:start -->
 
-**[v0.1.4](https://github.com/yuchen0x1/Base64-encode-encoding/releases/tag/v0.1.4)** · 2026-11-27 · Windows x64 / CLI
+**[v0.2.0](https://github.com/yuchen0x1/Base64-encode-encoding/releases/tag/v0.2.0)** · 2026-12-30 · Windows x64 / CLI
 
-修复编码往返、SQL 注释与字符串、JSONPath 边界、批处理暂停继续和差异行数统计；加固图片格式识别、更新与安装校验，并改进安全清理。v0.1.3 用户可使用应用内更新；v0.1.2 用户需手动覆盖安装本版一次。
+界面升级为统一、专业的桌面开发者工作台：收敛配色与设计系统、移除霓虹装饰；Base64 / URL / JSON / 文本 / SQL 工具新增跨工具结果传递；修复工具目录键盘焦点、JSON 过期结果与默认公开密钥问题。可覆盖安装，配置无需迁移。
 
 [全部发行记录](https://github.com/yuchen0x1/Base64-encode-encoding/releases)
 
-前一正式版：[v0.1.3](https://github.com/yuchen0x1/Base64-encode-encoding/releases/tag/v0.1.3)
+前一正式版：[v0.1.4](https://github.com/yuchen0x1/Base64-encode-encoding/releases/tag/v0.1.4)
 
 <!-- github-release:end -->
 

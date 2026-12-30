@@ -18,6 +18,7 @@
         <button class="btn btn-secondary btn-sm" :disabled="!input" @click="exportJson">💾 导出</button>
         <button class="btn btn-secondary btn-sm" @click="loadSample">📝 示例</button>
         <button class="btn btn-secondary btn-sm" @click="clearInput">🗑️ 清空</button>
+        <ToolTransferMenu source-tool-id="json-format" :value="input" />
         <input
           ref="fileInput"
           class="hidden-file-input"
@@ -89,6 +90,7 @@
         </div>
         <textarea
           v-model="input"
+          data-handoff-input
           class="textarea-control code-font main-editor"
           wrap="off"
           placeholder="在此粘贴或输入 JSON 数据，如: { &quot;system&quot;: &quot;Toolbox Pro&quot;, &quot;status&quot;: &quot;ONLINE&quot; }..."
@@ -148,6 +150,7 @@
       <div class="query-bar">
         <input
           v-model="jsonPathExpression"
+          data-handoff-input
           class="input-control code-font"
           spellcheck="false"
           aria-label="JSONPath 表达式"
@@ -208,6 +211,7 @@
         <div class="actions">
           <button class="btn btn-secondary btn-sm" @click="compareFileInput?.click()">📂 导入对比文件</button>
           <button class="btn btn-secondary btn-sm" :disabled="!diffResult?.ok" @click="copyDiffReport">复制报告</button>
+          <ToolTransferMenu source-tool-id="json-format" :value="input" />
           <button class="btn btn-primary btn-sm" :disabled="isActionBusy || advancedLoading" @click="runDiff">开始对比</button>
           <input
             ref="compareFileInput"
@@ -228,6 +232,7 @@
           <span>对比 JSON</span>
           <textarea
             v-model="compareInput"
+            data-handoff-input
             class="textarea-control code-font diff-textarea"
             spellcheck="false"
             placeholder="粘贴第二份 JSON..."
@@ -264,13 +269,14 @@
 </template>
 
 <script setup>
-import { computed, onActivated, onDeactivated, onUnmounted, ref, watch } from 'vue'
+import { computed, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { copyText } from '../../utils/clipboard.js'
 import { globalToast } from '../../composables/useToast.js'
 import { createJsonWorkerClient } from '../../utils/jsonWorkerClient.js'
 import { runJsonWorkerTask } from '../../utils/jsonWorkerTasks.js'
 import { revokeObjectURLAfter } from '../../utils/objectUrl.js'
 import JsonTree from './JsonTree.vue'
+import ToolTransferMenu from '../ToolTransferMenu.vue'
 import {
   JSON_ADVANCED_MAX_BYTES,
   JSON_LARGE_DOCUMENT_BYTES,
@@ -503,6 +509,10 @@ watch(input, text => {
   advancedDocument.value = { ok: false, error: 'JSON 已更改，正在准备结构' }
   scheduleValidation(text)
 })
+watch([compareInput, jsonPathExpression], () => {
+  pathResult.value = null
+  diffResult.value = null
+})
 watch([input, currentTab], ([text, tab]) => prepareAdvancedDocument(text, tab))
 
 function cancelWorkerTasks() {
@@ -552,7 +562,14 @@ function reactivateWorkerTasks() {
 onActivated(reactivateWorkerTasks)
 onDeactivated(deactivateWorkerTasks)
 
+function prepareHandoff(event) {
+  if (event.detail?.targetToolId === 'json-format') currentTab.value = 'editor'
+}
+
+onMounted(() => window.addEventListener('geek-toolbox:prepare-handoff', prepareHandoff))
+
 onUnmounted(() => {
+  window.removeEventListener('geek-toolbox:prepare-handoff', prepareHandoff)
   retryValidationOnActivate = false
   retryAdvancedOnActivate = false
   validationRevision += 1
