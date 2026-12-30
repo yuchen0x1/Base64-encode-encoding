@@ -66,7 +66,15 @@
   "author": "GeekToolBox",
   "license": "MIT",
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "11.0.4"
+    "tar": "^8.0.0",
+    "semver": "^7.8.6",
+    "minimatch@>=7.0.0 <11.0.31": "11.0.31",
+    "@electron/universal": {
+      "minimatch": "11.0.31"
+    },
+    "app-builder-lib": {
+      "minimatch": "11.0.31"
+    }
   },
   "devDependencies": {
     "@electron/asar": "^4.3.4",
